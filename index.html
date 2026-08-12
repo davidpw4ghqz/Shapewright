@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Privacy Policy for Shapewright, an offline tangram puzzle with rotation, flipping, snapping, and local progress.">
+<title>Shapewright — Privacy Policy</title>
+
+<style>
+:root{
+  --bg:#ece9e3;--paper:#fffdf9;--ink:#2d3034;--muted:#70767a;
+  --dark:#1f252b;--line:#ddd8cf;--cream:#f6f0e6;
+  --red:#d96f65;--orange:#df9b59;--gold:#d5b65c;
+  --green:#76a47b;--cyan:#63aeb2;--blue:#6688c0;--violet:#8875af;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{width:min(96%,1080px);margin:28px auto;background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 24px 64px rgba(42,39,35,.16)}
+.top{padding:14px 22px;background:var(--dark);color:#b9c0c4;display:flex;justify-content:space-between;gap:14px;font-size:12px}
+
+.hero{display:grid;grid-template-columns:.88fr 1.12fr;min-height:520px}
+.copy{padding:50px 42px;background:linear-gradient(145deg,#2d343a,#181e23);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;width:max-content;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold),var(--cyan));font-size:12px;font-weight:bold;letter-spacing:1px}
+h1{margin:17px 0;font:700 clamp(50px,8vw,78px)/.95 Georgia,serif}
+.copy p{color:#ced3d6;font-size:17px}
+.note{margin-top:18px;padding:15px 16px;background:rgba(255,255,255,.05);border-left:4px solid var(--gold)}
+
+.workspace{position:relative;min-height:520px;padding:26px;background:
+linear-gradient(rgba(47,52,55,.04) 1px,transparent 1px),
+linear-gradient(90deg,rgba(47,52,55,.04) 1px,transparent 1px),
+#eee7db;background-size:26px 26px}
+.ws-head{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.ws-head div{padding:10px;text-align:center;background:#2a3035;color:#fff;border-radius:8px}
+.ws-head strong{display:block;font-size:17px}.ws-head span{font-size:10px;color:#aeb6ba}
+
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.target,.tray{min-height:340px;background:#faf7f1;border:1px solid #d2c8b8;border-radius:14px;padding:18px}
+.target h3,.tray h3{margin:0 0 12px;font-size:11px;color:#777067;letter-spacing:1px}
+.silhouette{position:relative;height:270px}
+.shape-shadow{position:absolute;left:50%;top:50%;width:210px;height:190px;transform:translate(-50%,-50%);background:#c9c2b7;clip-path:polygon(50% 0,100% 40%,78% 100%,28% 85%,0 43%);opacity:.9}
+
+.piece{position:absolute}
+.t1{left:20%;top:22%;width:110px;height:110px;background:var(--red);clip-path:polygon(0 0,100% 0,0 100%);transform:rotate(12deg)}
+.t2{right:14%;top:18%;width:105px;height:105px;background:var(--orange);clip-path:polygon(0 0,100% 0,100% 100%);transform:rotate(-18deg)}
+.t3{left:28%;bottom:15%;width:90px;height:90px;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%);transform:rotate(20deg)}
+.t4{right:27%;bottom:18%;width:74px;height:74px;background:var(--green);clip-path:polygon(0 0,100% 0,0 100%);transform:rotate(78deg)}
+.t5{left:47%;top:44%;width:62px;height:62px;background:var(--cyan);clip-path:polygon(0 0,100% 0,0 100%);transform:rotate(35deg)}
+.square{left:18%;bottom:12%;width:65px;height:65px;background:var(--blue);transform:rotate(28deg)}
+.para{right:12%;bottom:10%;width:92px;height:54px;background:var(--violet);transform:skewX(-24deg) rotate(-8deg)}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tools div{padding:10px;text-align:center;background:#2a3035;color:#dce1e3;border-radius:8px;font-size:11px}
+
+.features{display:grid;grid-template-columns:repeat(5,1fr);background:#22282d;color:#fff}
+.features div{padding:17px 10px;text-align:center;border-right:1px solid #3b4248}
+.features strong{display:block;font-size:13px}.features span{font-size:11px;color:#a0a9ae}
+
+main{padding:40px;background:#f6f4f0}
+.intro{padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:26px}
+
+.registry{display:grid;gap:16px}
+.card{display:grid;grid-template-columns:150px 1fr;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.symbol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:#30373d;color:#fff}
+.symbol strong{font:700 16px "Courier New",monospace}.symbol span{font-size:9px;color:#b3bcc0}
+.card:nth-child(7n+2) .symbol{background:#85504a}
+.card:nth-child(7n+3) .symbol{background:#8a693d}
+.card:nth-child(7n+4) .symbol{background:#4d6f55}
+.card:nth-child(7n+5) .symbol{background:#4d6c70}
+.card:nth-child(7n+6) .symbol{background:#4d6085}
+.card:nth-child(7n) .symbol{background:#68557d}
+
+.body{padding:21px 24px}
+.body h2{margin:0 0 8px;font:700 22px Georgia,serif}
+.body p{margin:7px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.item{padding:12px;background:#f7f5f2;border:1px solid var(--line);border-radius:8px}
+.local{margin-top:13px;padding:13px 15px;background:#eef7f0;border-left:4px solid var(--green);border-radius:8px}
+.contact{margin-top:13px;padding:17px;background:#252b30;color:#fff;text-align:center;border-radius:9px}
+.contact a{color:#a9c4e7;text-decoration:none;font-weight:bold}
+.end{margin-top:26px;padding:30px;text-align:center;background:linear-gradient(145deg,#343b40,#1e2429);color:#fff;border-radius:15px}
+.end strong{font:700 22px Georgia,serif}.end p{color:#b5bdc1}
+footer{padding:21px 24px;background:#1f252b;color:#9fa9ae;display:flex;justify-content:space-between;gap:14px;font-size:12px}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}.desk{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}.features div:last-child{grid-column:1/-1}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+  .top,footer{flex-direction:column}.features,.grid{grid-template-columns:1fr}
+  .features div:last-child{grid-column:auto}.copy{padding:38px 22px}
+  main{padding:24px 18px}.card{grid-template-columns:1fr}.symbol{min-height:66px}
+  .ws-head{grid-template-columns:1fr}.tools{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span>SHAPEWRIGHT / PRIVACY POLICY</span>
+  <span>Offline tangram • Local puzzle progress</span>
+</div>
+
+<section class="hero">
+
+  <div class="copy">
+    <span class="tag">Privacy Policy</span>
+    <h1>Shapewright</h1>
+    <p>A calm offline tangram puzzle built around seven geometric pieces, rotation, flipping, precise placement, and handcrafted silhouettes.</p>
+    <div class="note">No account. No connection. No ads. Solved puzzles and local settings stay on your device.</div>
+  </div>
+
+  <div class="workspace">
+
+    <div class="ws-head">
+      <div><strong>7</strong><span>PIECES</span></div>
+      <div><strong>PUZZLE 36</strong><span>SILHOUETTE</span></div>
+      <div><strong>5 / 7</strong><span>PLACED</span></div>
+    </div>
+
+    <div class="desk">
+
+      <div class="target">
+        <h3>TARGET SILHOUETTE</h3>
+        <div class="silhouette">
+          <div class="shape-shadow"></div>
+        </div>
+      </div>
+
+      <div class="tray">
+        <h3>SEVEN PIECES</h3>
+
+        <div class="silhouette">
+          <div class="piece t1"></div>
+          <div class="piece t2"></div>
+          <div class="piece t3"></div>
+          <div class="piece t4"></div>
+          <div class="piece t5"></div>
+          <div class="piece square"></div>
+          <div class="piece para"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tools">
+      <div>DRAG</div>
+      <div>ROTATE</div>
+      <div>FLIP</div>
+    </div>
+
+  </div>
+
+</section>
+
+<div class="features">
+  <div><strong>7 Pieces</strong><span>Classic tangram set</span></div>
+  <div><strong>Rotate</strong><span>Any-angle placement</span></div>
+  <div><strong>Flip</strong><span>Mirror when needed</span></div>
+  <div><strong>Snap</strong><span>Clean correct placement</span></div>
+  <div><strong>Offline</strong><span>No account required</span></div>
+</div>
+
+<main>
+
+<section class="intro">
+  <strong>Privacy designed for a quiet local puzzle.</strong>
+  <p>Shapewright processes piece positions, rotations, flips, puzzle completion, and local preferences only as needed to provide the tangram experience.</p>
+</section>
+
+<div class="registry">
+
+<section class="card">
+  <div class="symbol"><strong>△ LARGE</strong><span>SHAPE 01</span></div>
+  <div class="body">
+    <h2>About Shapewright</h2>
+    <p>Shapewright is an offline tangram puzzle game built around the traditional seven-piece set: five triangles, one square, and one parallelogram.</p>
+    <p>Players arrange all seven pieces to fill a target silhouette without gaps or overlaps.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>△ LARGE</strong><span>SHAPE 02</span></div>
+  <div class="body">
+    <h2>Personal Information</h2>
+    <p>Shapewright does not require a name, email address, phone number, password, payment details, contacts, precise location, or other personal profile information for core gameplay.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>△ MED</strong><span>PUZZLE STATE</span></div>
+  <div class="body">
+    <h2>Piece and Puzzle Data</h2>
+    <p>During a puzzle, Shapewright processes the geometric information needed to maintain the current arrangement.</p>
+
+    <div class="grid">
+      <div class="item"><strong>Piece Position</strong><br>Where each shape sits</div>
+      <div class="item"><strong>Rotation</strong><br>Current angle</div>
+      <div class="item"><strong>Flip State</strong><br>Mirrored or normal</div>
+      <div class="item"><strong>Overlap</strong><br>Placement validation</div>
+      <div class="item"><strong>Coverage</strong><br>Silhouette completion</div>
+      <div class="item"><strong>Solved State</strong><br>Tracks completion</div>
+    </div>
+
+    <div class="local">Puzzle geometry is processed locally on the device.</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>△ SMALL</strong><span>DRAG</span></div>
+  <div class="body">
+    <h2>Dragging Pieces</h2>
+    <p>Touch input is processed when the user picks up and moves a tangram piece across the puzzle area.</p>
+    <p>These gestures are ordinary local gameplay controls.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>↻</strong><span>ROTATE</span></div>
+  <div class="body">
+    <h2>Rotation</h2>
+    <p>Shapewright may allow pieces to rotate freely so users can match the angle required by the target silhouette.</p>
+    <p>The current rotation angle is part of the local puzzle state.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>⇄</strong><span>FLIP</span></div>
+  <div class="body">
+    <h2>Flipping Pieces</h2>
+    <p>The parallelogram or other supported pieces may be flipped when a mirrored orientation is required.</p>
+    <p>Flip state is used only to determine the correct geometric arrangement.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>SNAP</strong><span>PLACEMENT</span></div>
+  <div class="body">
+    <h2>Snapping and Correct Placement</h2>
+    <p>Pieces may snap into a stable position when they are placed correctly or close enough to an accepted solution location.</p>
+    <p>Snap checks are performed locally.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>◫</strong><span>SILHOUETTE</span></div>
+  <div class="body">
+    <h2>Target Shapes</h2>
+    <p>Each level contains a predefined silhouette representing an animal, object, figure, or abstract shape.</p>
+    <p>Shapewright compares the current tangram arrangement with the level's target geometry.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>✓</strong><span>COMPLETION</span></div>
+  <div class="body">
+    <h2>Solved Puzzles</h2>
+    <p>A level may be marked complete when all seven pieces correctly cover the target silhouette with no required gaps or invalid overlaps.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>∞</strong><span>NO TIMER</span></div>
+  <div class="body">
+    <h2>Untimed Play</h2>
+    <p>Shapewright is designed without a required countdown timer for normal puzzle solving.</p>
+    <p>Players can work on each silhouette at their own pace.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>LEVEL</strong><span>PROGRESSION</span></div>
+  <div class="body">
+    <h2>Puzzle Progress</h2>
+    <p>Shapewright may save which handcrafted silhouettes have been solved so users can see their progress through the puzzle collection.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>SAVE</strong><span>LOCAL STORAGE</span></div>
+  <div class="body">
+    <h2>Information Stored on the Device</h2>
+    <p>The application may store basic puzzle and preference information locally.</p>
+
+    <div class="grid">
+      <div class="item"><strong>Solved Levels</strong><br>Puzzle progress</div>
+      <div class="item"><strong>Current Puzzle</strong><br>If resume is supported</div>
+      <div class="item"><strong>Piece State</strong><br>Optional resume state</div>
+      <div class="item"><strong>Sound</strong><br>Local preference</div>
+      <div class="item"><strong>Visuals</strong><br>Local preference</div>
+      <div class="item"><strong>Settings</strong><br>Game configuration</div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>OFF</strong><span>NETWORK</span></div>
+  <div class="body">
+    <h2>Offline Operation</h2>
+    <p>Dragging, rotating, flipping, snapping, silhouette validation, and normal progress saving are designed to work without an internet connection.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>☁</strong><span>CLOUD</span></div>
+  <div class="body">
+    <h2>No Cloud Account</h2>
+    <p>Shapewright does not require a developer-operated account or cloud synchronization service for its core functionality.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>PERM</strong><span>ACCESS</span></div>
+  <div class="body">
+    <h2>Device Permissions</h2>
+    <p>Core gameplay does not require access to contacts, camera, microphone, precise location, messages, call history, photos, or personal documents.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>AD</strong><span>ADVERTISING</span></div>
+  <div class="body">
+    <h2>No Third-Party Ads</h2>
+    <p>Shapewright is designed as an ad-free game and does not require an advertising identifier for its core functionality.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>TRK</strong><span>TRACKING</span></div>
+  <div class="body">
+    <h2>No Behavioral Profiling</h2>
+    <p>Shapewright does not use piece placement, rotations, failed arrangements, solved puzzles, or progression to create advertising or cross-app behavioral profiles.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>3P</strong><span>SHARING</span></div>
+  <div class="body">
+    <h2>Third-Party Sharing</h2>
+    <p>Shapewright does not sell, rent, or trade local puzzle progress, piece state, settings, or personal information to advertisers, data brokers, or unrelated third parties.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>KIDS</strong><span>PRIVACY</span></div>
+  <div class="body">
+    <h2>Children's Privacy</h2>
+    <p>No personal information must be submitted to the developer in order to play Shapewright.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>X</strong><span>DELETE</span></div>
+  <div class="body">
+    <h2>Removing Local Data</h2>
+    <p>Locally stored Shapewright information can generally be removed by clearing the application's storage or uninstalling the app.</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>U</strong><span>UPDATES</span></div>
+  <div class="body">
+    <h2>Changes to This Privacy Policy</h2>
+    <p>This Privacy Policy may be updated if future versions of Shapewright introduce new features or change how information is handled.</p>
+    <p><strong>Last updated:</strong> August 13, 2026</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="symbol"><strong>@</strong><span>CONTACT</span></div>
+  <div class="body">
+    <h2>Contact</h2>
+    <p>Questions about Shapewright or this Privacy Policy may be sent to:</p>
+
+    <div class="contact">
+      <a href="mailto:davidpw4ghqz@gmail.com">davidpw4ghqz@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="end">
+  <strong>Seven pieces. One silhouette. Everything stays local.</strong>
+  <p>Shapewright is designed around calm offline tangram play with locally stored puzzle progress and no account requirement.</p>
+</div>
+
+</main>
+
+<footer>
+  <span>© 2026 Shapewright. All rights reserved.</span>
+  <span>Drag · Rotate · Flip · Snap · Solve</span>
+</footer>
+
+</div>
+</body>
+</html>
